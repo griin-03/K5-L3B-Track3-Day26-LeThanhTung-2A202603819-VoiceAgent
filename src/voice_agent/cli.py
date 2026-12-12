@@ -7,10 +7,12 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import extract_latencies, summarize_latencies
 from .tools import search_knowledge
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
@@ -189,6 +191,25 @@ def submission_checks() -> list[tuple[str, bool, str]]:
     return checks
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    paths = [Path(p) for p in args.paths]
+    missing = [str(p) for p in paths if not p.exists()]
+    if missing:
+        print(f"✗ Không tìm thấy file: {', '.join(missing)}")
+        return 1
+    values = extract_latencies(paths)
+    if not values:
+        print("✗ Không có bản ghi latency nào trong các file transcript đã chọn.")
+        return 1
+    stats = summarize_latencies(values)
+    print(f"Turns : {stats['count']}")
+    print(f"Mean  : {stats['mean_s']:.3f}s")
+    print(f"P50   : {stats['p50_s']:.3f}s")
+    print(f"P90   : {stats['p90_s']:.3f}s")
+    print(f"Range : {stats['min_s']:.3f}s .. {stats['max_s']:.3f}s")
+    return 0
+
+
 def cmd_submission_check(args: argparse.Namespace) -> int:
     checks = submission_checks()
     for name, ok, detail in checks:
@@ -218,6 +239,13 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--host", default="localhost")
     run.add_argument("--port", type=int, default=7860)
     run.set_defaults(func=cmd_run)
+
+    lat = sub.add_parser(
+        "latency",
+        help="Thống kê độ trễ lượt (mean, p50, p90) từ logs/transcript-*.jsonl",
+    )
+    lat.add_argument("paths", nargs="+", help="Đường dẫn tới file transcript JSONL")
+    lat.set_defaults(func=cmd_latency)
 
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check

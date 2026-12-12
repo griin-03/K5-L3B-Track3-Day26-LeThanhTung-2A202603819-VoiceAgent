@@ -1,12 +1,82 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Phòng học vụ mấy giờ mở cửa và có làm thứ bảy không?",
+    "expect": "Giờ làm việc và giờ mở cửa của Phòng Công tác Sinh viên và Học vụ?"
+  },
+  {
+    "question": "Em muốn xin giấy xác nhận sinh viên thì mất bao lâu?",
+    "expect": "Cách xin giấy xác nhận sinh viên và bảng điểm?"
+  },
+  {
+    "question": "dang ky tin chi mot hoc ky toi da may tin",
+    "expect": "Lịch đăng ký tín chỉ và điều chỉnh môn học?"
+  },
+  {
+    "question": "Muốn xin bảo lưu một kỳ thì cần thủ tục gì ạ?",
+    "expect": "Quy định bảo lưu kết quả học tập?"
+  },
+  {
+    "question": "Điểm trung bình bao nhiêu mới được học bổng khuyến khích?",
+    "expect": "Điều kiện xét học bổng khuyến khích học tập?"
+  },
+  {
+    "question": "Em lỡ làm mất thẻ sinh viên thì làm lại hết bao nhiêu tiền?",
+    "expect": "Thủ tục làm lại thẻ sinh viên khi bị mất hoặc hỏng?"
+  },
+  {
+    "question": "ket noi wifi trong truong dung tai khoan nao",
+    "expect": "Cách kết nối mạng Wi-Fi trong khuôn viên trường?"
+  },
+  {
+    "question": "Quên mật khẩu email sinh viên thì lấy lại bằng cách nào?",
+    "expect": "Cách khôi phục mật khẩu email và tài khoản cổng sinh viên?"
+  },
+  {
+    "question": "Quầy IT Helpdesk ở đâu và có sửa lỗi phần mềm miễn phí không?",
+    "expect": "Hỗ trợ kỹ thuật máy tính tại quầy IT Helpdesk?"
+  },
+  {
+    "question": "Thư viện cho mượn tối đa mấy cuốn sách và trả trễ phạt sao?",
+    "expect": "Giờ mở cửa thư viện và quy định mượn sách?"
+  },
+  {
+    "question": "dat phong hoc nhom o thu vien duoc dung may tieng",
+    "expect": "Cách đặt phòng học nhóm tại thư viện?"
+  },
+  {
+    "question": "Muốn xin phúc khảo điểm thi cuối kỳ thì hạn nộp bao lâu?",
+    "expect": "Quy định phúc khảo bài thi và thi lại?"
+  },
+  {
+    "question": "Phí ở ký túc xá sinh viên mỗi tháng khoảng bao nhiêu?",
+    "expect": "Thủ tục đăng ký ở ký túc xá sinh viên?"
+  },
+  {
+    "question": "Vé tháng gửi xe máy trong trường giá bao nhiêu tiền?",
+    "expect": "Quy định gửi xe máy và xe đạp trong trường?"
+  },
+  {
+    "question": "Rút môn học ở tuần thứ hai có được hoàn lại học phí không?",
+    "expect": "Thủ tục hoàn trả học phí khi rút môn học?"
+  },
+  {
+    "question": "Giá vàng SJC hôm nay bao nhiêu một lượng?",
+    "expect": null
+  },
+  {
+    "question": "Thời tiết Hà Nội ngày mai có mưa không?",
+    "expect": null
+  },
+  {
+    "question": "Đội tuyển Việt Nam đá bóng mấy giờ tối nay?",
+    "expect": null
+  },
+  {
+    "question": "Công thức nấu phở bò ngon nhất là gì?",
+    "expect": null
+  },
+  {
+    "question": "Bitcoin tuần này tăng hay giảm?",
+    "expect": null
+  }
 ]
